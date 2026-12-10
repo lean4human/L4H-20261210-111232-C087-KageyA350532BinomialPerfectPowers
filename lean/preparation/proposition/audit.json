@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A nonzero degree-zero polynomial has just the exponent 0 in its support. Its support cardinality cannot qualify at k = 2.",
+      "clause": "counted-polynomials",
+      "conclusion": "Nat.card counts one element per qualifying polynomial. A fixed degree gives finitely many supports and coefficient choices over the two-element field.",
+      "definitions": "ZMod 2 is the two-element field in OEIS NAME. The polynomial support records exponents whose coefficients are nonzero.",
+      "dependencies": "The frozen definition imports Mathlib for the polynomial ring, natural degree, finite support and cardinality.",
+      "hypotheses": "The subtype requires p ≠ 0, exact natural degree d and exact support size k. The first guard excludes Lean’s default natural degree for zero.",
+      "nonvacuity": "The source example has T(2,2) = 1. The polynomial 1 + X^2 has exact degree two and two nonzero terms and is the square of 1 + X.",
+      "quantifiers": "For each natural degree d and term count k, the cardinality ranges over individual polynomials p in the stated ring.",
+      "scope_and_credit": "This counting definition comes from the NAME field of Peter Kagey’s OEIS A350532. The binomial conjecture specializes it at k = 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a nonzero constant, an available power representation still leaves its support of size one. At n = 0 the binomial count stays empty.",
+      "clause": "proper-power",
+      "conclusion": "Existence of one qualifying representation suffices. Multiple representations leave the same element in the polynomial subtype.",
+      "definitions": "The final conjunct identifies a proper power by the equality p = f ^ m using polynomial multiplication in the stated ring.",
+      "dependencies": "The exponentiation and existential conditions in the frozen count use Mathlib structures and core Lean notation over (ZMod 2)[X].",
+      "hypotheses": "The bound 1 < m enforces m > 1. The nonzero guard on p excludes a zero base because the exponent is positive.",
+      "nonvacuity": "In characteristic two, (1 + X)^2 = 1 + X^2 supplies an exponent of two and a base in the required ring.",
+      "quantifiers": "For each counted p, Lean existentially binds a base f over the same field and a natural exponent m. These witnesses may vary with p.",
+      "scope_and_credit": "The proper-power condition is in OEIS NAME. The two-term specialization keeps all witnesses with natural m > 1 in that definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source’s degree-zero row shows its first column. Column 2 contributes an empty count under the manuscript extension.",
+      "clause": "triangle-indices",
+      "conclusion": "For positive n, column 2 is in row 2n because 2 ≤ 2n + 1. The total count also covers the degree-zero evaluation.",
+      "definitions": "The OEIS display in row d lists the columns from 1 through d + 1. The cardinality formula defines a value for every natural pair.",
+      "dependencies": "The index types and row expression 2 * n use natural-number arithmetic. The manuscript explains how the displayed range relates to the total count.",
+      "hypotheses": "The inequalities in the manuscript describe the displayed triangle. Both the manuscript and the Lean definition apply the counting rule at (0,2).",
+      "nonvacuity": "The positive indices include n = 1 and hence the displayed column 2 of row 2. The zero index has its own defined count.",
+      "quantifiers": "The counting definition takes d and k in ℕ. The theorem also binds n in ℕ, and this type contains zero.",
+      "scope_and_credit": "OEIS NAME supplies the column bounds and EXAMPLE shows how the rows are displayed. The manuscript makes the zero extension explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the target demands T(0,2) = 0. Its subtype is empty because a degree-zero nonzero polynomial has singleton support.",
+      "clause": "universal-binomial-count",
+      "conclusion": "The target asserts the source equality itself, with n on the right. The cited theorem proves the proposition in that direction.",
+      "definitions": "The count in the equality uses degree 2 * n and support size 2, corresponding to T(2n,2) in COMMENTS.",
+      "dependencies": "The frozen proposition uses its local count and Mathlib. The separate proof cites the fixed TrureTuring result with the same count and claim.",
+      "hypotheses": "The proposition has no positivity premise on n. The conditions on the counted polynomials are in kageyA350532Count.",
+      "nonvacuity": "The universal quantifier includes n = 1, where the positive count T(2,2) = 1 appears in the OEIS example.",
+      "quantifiers": "The outer quantifier is ∀ n : ℕ and covers every natural n, including zero. Each occurrence of n denotes the same parameter.",
+      "scope_and_credit": "This is the second conjecture of Peter Kagey’s OEIS entry. The later positive formal proof is credited to the fixed TrureTuring declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The displayed row contains T(0,1) = 1. The additional value T(0,2) = 0 follows from applying the same set count.",
+      "clause": "degree-zero-boundary",
+      "conclusion": "The subtype at (0,2) has cardinality zero, so the boundary equation demanded by the universal target has value zero on both sides.",
+      "definitions": "The same subtype defines T(0,2). Every nonzero degree-zero polynomial over the two-element field is constant with one nonzero term.",
+      "dependencies": "The boundary calculation uses the count definition, the support of a nonzero constant and the cardinality of an empty subtype.",
+      "hypotheses": "The nonzero and degree-zero conditions force singleton support, which is incompatible with the required support size of two.",
+      "nonvacuity": "The degree-zero row itself is meaningful because the constant 1 is a proper power and is counted at k = 1. At k = 2 its support is too small.",
+      "quantifiers": "The frozen theorem includes n = 0 as an instance of its natural-number quantifier, producing degree 0 and support size 2.",
+      "scope_and_credit": "OEIS EXAMPLE supplies the degree-zero row. The manuscript and the fixed upstream claim include the binomial boundary through the same count.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6c10dd2ae206c38e0d811ad829a0f7cda6165b5c65f0b882771957448d48dbc5",
+  "repository": "lean4human/L4H-20261210-111232-C087-KageyA350532BinomialPerfectPowers",
+  "reviewer_operation": "site-review-zM99K3X0MBQAT5g3SI9NPJvA9XZyGycevoK1p5b4-Q4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A350532 NAME defines the count, and the second conjecture in COMMENTS gives the equality at degree 2n and support size two. The frozen README gives that definition and universally quantifies over the natural numbers. The assumptions explain the displayed column range and the extension to (0,2), where every nonzero constant has one term. The audit covers the full counted subtype, power witnesses, index conventions, universal equation and zero boundary. The first full-support conjecture and third trinomial conjecture are independent statements with separate scopes.",
+  "source_digest": "5b7c83810b4d1c18436b96a81521a93e724e6bde3bd3d7b98004d4cfcd9174b0",
+  "target_id": "proposition"
+}
