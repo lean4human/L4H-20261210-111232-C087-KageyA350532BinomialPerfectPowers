@@ -24,6 +24,30 @@
           "value": "二项式是非单项式中非零项最少的一类。这条猜想给出每个偶数次数下二项式真幂的精确个数。"
         }
       },
+      "review": {
+        "boundary_cases": "OEIS displays T(0,1) in row zero. The common counting rule extends to T(0,2) = 0 because a nonzero constant has one term.",
+        "correspondence": {
+          "conclusion": "For every natural n, the count at degree 2 * n and exactly two nonzero terms is n. The Lean statement asserts the original equality.",
+          "correspondence": "The README definition and quantifier map directly to kageyA350532Count and wishpool_target_prop. The positive upstream theorem has the same definitions after unfolding.",
+          "definitions": "The finite cardinality counts distinct nonzero polynomials over ZMod 2 having exact degree and support cardinality and admitting a natural exponent greater than one.",
+          "hypotheses": "The quantified parameter is any natural number. The subtype enforces nonzero, exact degree and support size and existence of a proper-power representation.",
+          "reviewer": "site-review-zM99K3X0MBQAT5g3SI9NPJvA9XZyGycevoK1p5b4-Q4",
+          "scope": "The review covers the second conjecture of OEIS A350532 and the manuscript’s explicit degree-zero extension. The first and third conjectures are independent.",
+          "source_statement": "OEIS A350532 COMMENTS, conjecture 2, states T(2*n,2) = n. NAME defines the count, and OFFSET and EXAMPLE show the degree-zero row convention."
+        },
+        "dependencies": "The frozen Target.lean imports Mathlib and defines the count locally. The separate solution imports the TrureTuring binomial module at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "domains": "The indices and exponent are natural numbers. The counted polynomial and its power base belong to the polynomial ring over the two-element field.",
+        "evidence": {
+          "audit_sha256": "b7ce9f004f12f73af825a4e88e65881bda75e33c535f263c30c3db688ae0d70d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6c10dd2ae206c38e0d811ad829a0f7cda6165b5c65f0b882771957448d48dbc5"
+        },
+        "nonvacuity": "For n = 1 the equation covers the displayed value T(2,2) = 1. The polynomial 1 + X^2 is a two-term proper power in that degree.",
+        "preparer": "site-publication-ce8ecb28a9903011aa547db5007ed12f9cf6a4e1",
+        "reviewer": "site-review-zM99K3X0MBQAT5g3SI9NPJvA9XZyGycevoK1p5b4-Q4",
+        "source_sha256": "5b7c83810b4d1c18436b96a81521a93e724e6bde3bd3d7b98004d4cfcd9174b0",
+        "target_digest": "22d0b8b7857c7c85c9a14bb2060162093230b5cf79f3e85e01a7010cdcb59446"
+      },
       "source": {
         "authors": [
           "Peter Kagey"
@@ -34,7 +58,7 @@
         "revision": "ce8ecb28a9903011aa547db5007ed12f9cf6a4e1",
         "sha256": "5b7c83810b4d1c18436b96a81521a93e724e6bde3bd3d7b98004d4cfcd9174b0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "22d0b8b7857c7c85c9a14bb2060162093230b5cf79f3e85e01a7010cdcb59446"
     }
   }

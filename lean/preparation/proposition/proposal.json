@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "distinct nonzero polynomials $p(x)\\in\\mathbb{F}_2[x]$ of degree $d$ with exactly $k$ nonzero terms",
+      "id": "counted-polynomials",
+      "lean_fragment": "Nat.card {p : (ZMod 2)[X] // p ≠ 0 ∧ p.natDegree = d ∧ p.support.card = k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exist $f(x)\\in\\mathbb{F}_2[x]$ and a natural number $m>1$ such that $p(x)=f(x)^m$",
+      "id": "proper-power",
+      "lean_fragment": "∃ f : (ZMod 2)[X], ∃ m : ℕ, 1 < m ∧ p = f ^ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take $\\mathbb{N}=\\{0,1,2,\\ldots\\}$. The OEIS triangle lists $1\\le k\\le d+1$ in row $d$.",
+      "id": "triangle-indices",
+      "lean_fragment": "(d k : ℕ) : ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nT(2n,2)=n\\qquad\\text{for every }n\\in\\mathbb{N}.\n$$",
+      "id": "universal-binomial-count",
+      "lean_fragment": "∀ n : ℕ, kageyA350532Count (2 * n) 2 = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The same count gives $T(0,2)=0$ since each nonzero polynomial of degree zero has one nonzero term.",
+      "id": "degree-zero-boundary",
+      "lean_fragment": "p ≠ 0 ∧ p.natDegree = d ∧ p.support.card = k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ce8ecb28a9903011aa547db5007ed12f9cf6a4e1",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target formalizes the full binomial equality, including the degree-zero boundary. The separate solution cites the same proposition in a fixed TrureTuring revision.",
+      "credit": "Peter Kagey is credited for OEIS A350532, and the conjecture is its second COMMENTS item. The entry is dated 3 January 2022. The formal proof is credited to the fixed TrureTuring declaration KageyA350532Binomials.result.",
+      "motivation": "The equality gives the exact number of two-term proper powers over the two-element field in each even degree.",
+      "statement": "Let $T(d,k)$ count the distinct nonzero polynomials $p(x)\\in\\mathbb{F}_2[x]$ of degree $d$ with exactly $k$ nonzero terms for which there exist $f(x)\\in\\mathbb{F}_2[x]$ and a natural number $m>1$ such that $p(x)=f(x)^m$.\n\nThe conjecture asserts that\n$$\nT(2n,2)=n\\qquad\\text{for every }n\\in\\mathbb{N}.\n$$",
+      "title": "Kagey’s OEIS A350532 conjecture on binomial perfect powers"
+    },
+    "zh": {
+      "contribution": "Lean 目标形式化完整的二项式计数等式并涵盖零次边界。解答文件引用 TrureTuring 固定提交中的同一命题。",
+      "credit": "原猜想见 Peter Kagey 的 OEIS A350532 评论栏第二条，条目署期为 2022 年 1 月 3 日。形式化证明归于 TrureTuring 的固定声明 KageyA350532Binomials.result。",
+      "motivation": "这条等式给出二元域上每个偶数次数的二项式真幂的精确个数。",
+      "statement": "设 $T(d,k)$ 为满足下列条件的不同非零多项式 $p(x)\\in\\mathbb{F}_2[x]$ 的个数。多项式 $p(x)$ 的次数为 $d$，恰有 $k$ 个非零项，且存在 $f(x)\\in\\mathbb{F}_2[x]$ 和自然数 $m>1$ 使得 $p(x)=f(x)^m$。\n\n猜想断言对每个 $n\\in\\mathbb{N}$ 都有\n$$\nT(2n,2)=n.\n$$",
+      "title": "Kagey 关于二项式真幂计数的 OEIS A350532 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-111232-C087-KageyA350532BinomialPerfectPowers",
+  "review_scope": {
+    "boundary_cases": "OEIS displays T(0,1) in row zero. The common counting rule extends to T(0,2) = 0 because a nonzero constant has one term.",
+    "correspondence": {
+      "conclusion": "For every natural n, the count at degree 2 * n and exactly two nonzero terms is n. The Lean statement asserts the original equality.",
+      "correspondence": "The README definition and quantifier map directly to kageyA350532Count and wishpool_target_prop. The positive upstream theorem has the same definitions after unfolding.",
+      "definitions": "The finite cardinality counts distinct nonzero polynomials over ZMod 2 having exact degree and support cardinality and admitting a natural exponent greater than one.",
+      "hypotheses": "The quantified parameter is any natural number. The subtype enforces nonzero, exact degree and support size and existence of a proper-power representation.",
+      "reviewer": "site-review-zM99K3X0MBQAT5g3SI9NPJvA9XZyGycevoK1p5b4-Q4",
+      "scope": "The review covers the second conjecture of OEIS A350532 and the manuscript’s explicit degree-zero extension. The first and third conjectures are independent.",
+      "source_statement": "OEIS A350532 COMMENTS, conjecture 2, states T(2*n,2) = n. NAME defines the count, and OFFSET and EXAMPLE show the degree-zero row convention."
+    },
+    "dependencies": "The frozen Target.lean imports Mathlib and defines the count locally. The separate solution imports the TrureTuring binomial module at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "domains": "The indices and exponent are natural numbers. The counted polynomial and its power base belong to the polynomial ring over the two-element field.",
+    "nonvacuity": "For n = 1 the equation covers the displayed value T(2,2) = 1. The polynomial 1 + X^2 is a two-term proper power in that degree.",
+    "preparer": "site-publication-ce8ecb28a9903011aa547db5007ed12f9cf6a4e1",
+    "reviewer": "site-review-zM99K3X0MBQAT5g3SI9NPJvA9XZyGycevoK1p5b4-Q4",
+    "source_sha256": "5b7c83810b4d1c18436b96a81521a93e724e6bde3bd3d7b98004d4cfcd9174b0",
+    "target_digest": "22d0b8b7857c7c85c9a14bb2060162093230b5cf79f3e85e01a7010cdcb59446"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Kagey"
+    ],
+    "locator": "OEIS A350532, COMMENTS, second conjecture, “Conjecture: T(2*n,2) = n.” See NAME for the definition of T and OFFSET and EXAMPLE for the degree-zero row.",
+    "path": "README.md",
+    "prior_credit": "Peter Kagey is credited for OEIS A350532. The cited TrureTuring theorem proves the binomial formula for every natural number, including the degree-zero case under the same counting definition.",
+    "revision": "ce8ecb28a9903011aa547db5007ed12f9cf6a4e1",
+    "sha256": "5b7c83810b4d1c18436b96a81521a93e724e6bde3bd3d7b98004d4cfcd9174b0"
+  },
+  "source_digest": "5b7c83810b4d1c18436b96a81521a93e724e6bde3bd3d7b98004d4cfcd9174b0",
+  "sources": {
+    "README.md": {
+      "sha256": "5b7c83810b4d1c18436b96a81521a93e724e6bde3bd3d7b98004d4cfcd9174b0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial\n\n/-- Counts distinct polynomials of degree d over GF(2) with k nonzero terms\nthat are powers with a natural exponent greater than one. -/\nnoncomputable def kageyA350532Count (d k : ℕ) : ℕ :=\n  Nat.card {p : (ZMod 2)[X] // p ≠ 0 ∧ p.natDegree = d ∧ p.support.card = k ∧\n    ∃ f : (ZMod 2)[X], ∃ m : ℕ, 1 < m ∧ p = f ^ m}\n\n/-- The second conjecture in the Comments of OEIS A350532.\nThe same count defines T(0,2) for the boundary case. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, kageyA350532Count (2 * n) 2 = n\n",
+    "state": "preparing",
+    "target_digest": "22d0b8b7857c7c85c9a14bb2060162093230b5cf79f3e85e01a7010cdcb59446"
+  },
+  "target_id": "proposition"
+}
